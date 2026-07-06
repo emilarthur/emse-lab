@@ -1,0 +1,9 @@
+/emse_lab.egg-info/
+/.idea/
+
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+*.egg-info/
