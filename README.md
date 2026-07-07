@@ -2,73 +2,136 @@
 
 ## Installation
 
+Choose the installation method that best fits your workflow:
+
 ### 1. Editable Install (Recommended for Development)
 
 **Best for 90% of development work.** Changes to your code are immediately reflected without reinstalling.
 
-**Step 1 — Clone the repository**
+**Installation:**
+
+Clone the repository into your workspace:
 
 ```bash
 git clone git@github.com:emilarthur/emse-lab.git
 cd emse-lab
 ```
 
-**Step 2 — Install in editable mode**
-
-From your measurement project directory:
+Install in editable mode from your measurement project or anywhere:
 
 ```bash
-pip install -e ../emse-lab
+pip install -e /path/to/emse-lab
 ```
 
-Or from anywhere:
+**What `-e` means:** Python links to your folder instead of copying code. Any changes you make to the library are immediately reflected in your scripts—no reinstall needed.
 
-```bash
-pip install -e ~/git/emse-lab
-```
-
-**What `-e` means:** Python links to your folder instead of copying code. Any changes you make are immediately reflected in your scripts—no reinstall needed.
-
-**Step 3 — Use it in your code**
+**Use it in your code:**
 
 ```python
-from emse_lab.instruments.vna import RSZVA24
+from emse_lab.instruments.rohde_schwarz_ZNB_40 import RohdeSchwarzZNB40
 
-vna = RSZVA24(backend)
-print(vna.identify())
+vna = RohdeSchwarzZNB40(resource="TCPIP0::10.0.0.10::inst0::INSTR")
+print(vna.idn())
 ```
 
-### 2. Normal Install (for Stable Versions)
+**Update:** Pull the latest changes directly in the cloned folder:
 
-Once your library is stable and published:
+```bash
+cd /path/to/emse-lab
+git pull
+```
+
+**Remove:** Uninstall and delete the folder:
+
+```bash
+pip uninstall emse-lab
+rm -rf /path/to/emse-lab
+```
+
+---
+
+### 2. Install via PyPI (Stable Releases)
+NOT AVAILABLE YET.
+
+**Best for stable, published versions of the library.**
+
+**Installation:**
 
 ```bash
 pip install emse-lab
 ```
 
-Or install directly from GitHub:
+**Update:**
 
 ```bash
-pip install git+https://github.com/yourname/emse-lab.git
+pip install --upgrade emse-lab
 ```
 
-### 3. Local Path Dependency (Self-Contained Projects)
+**Remove:**
+
+```bash
+pip uninstall emse-lab
+```
+
+---
+
+### 3. Install from GitHub (Latest Development)
+
+**Best for accessing the latest code without cloning into your project.**
+
+**Installation:**
+
+```bash
+pip install git+https://github.com/emilarthur/emse-lab.git
+```
+
+**Update:**
+
+```bash
+pip install --upgrade git+https://github.com/emilarthur/emse-lab.git
+```
+
+**Remove:**
+
+```bash
+pip uninstall emse-lab
+```
+
+---
+
+### 4. Local Path Dependency (Self-Contained Projects)
+
+**Best for measurement projects that include emse-lab as a tracked dependency.**
 
 Declare `emse-lab` in your measurement project's `pyproject.toml`:
 
 ```toml
 [project]
 dependencies = [
-    "emse-lab @ file:///home/yourname/git/emse-lab",
+    "emse-lab @ file:///path/to/emse-lab",
     "numpy",
 ]
 ```
 
-Then install:
+**Installation:**
 
 ```bash
 pip install .
 ```
+
+**Update:** Edit the path in `pyproject.toml` if needed, then:
+
+```bash
+pip install --upgrade .
+```
+
+**Remove:**
+
+```bash
+pip uninstall emse-lab
+```
+
+Or remove the dependency line from `pyproject.toml`.
 
 ## Quick Start
 

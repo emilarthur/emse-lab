@@ -13,7 +13,11 @@ class InstrumentBase(ABC):
         self.verbose = verbose
 
         self.rm = pyvisa.ResourceManager()
-        self.inst = self.rm.open_resource(resource)
+
+        try:
+            self.inst = self.rm.open_resource(resource)
+        except pyvisa.errors.VisaIOError as e:
+            raise RuntimeError(f"Failed to open resource {resource}: {e}")
 
 
     def close(self):

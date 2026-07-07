@@ -34,8 +34,6 @@ class SCPIInstrument(InstrumentBase):
 
         return idn
 
-        return self.query("*IDN?")
-
     def opc(self) -> str:
         return self.query("*OPC?")
 
