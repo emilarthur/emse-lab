@@ -1,0 +1,1 @@
+from rohde_schwarz_znb40.scpi.calculate.parameter.sdefine.sdefine import SDEFine

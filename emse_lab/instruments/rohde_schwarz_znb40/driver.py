@@ -2,7 +2,7 @@
 
 from emse_lab.vna.vna_base import VNA, SParameter
 
-from .scpi.calculate import Calculate
+# from instruments.rohde_schwarz_znb40.scpi.calculate.calculate import Calculate
 from .scpi.common import MAX_FREQUENCY_HZ, MIN_FREQUENCY_HZ
 from .scpi.configure import Configure
 from .scpi.display import Display
@@ -14,7 +14,6 @@ from .scpi.sense import Sense
 # all of its work on a single channel. (The low-level subsystem tree still
 # takes an explicit channel everywhere.)
 _MEASURE_CHANNEL = 1
-
 
 class RohdeSchwarzZNB40(VNA):
     """Rohde & Schwarz ZNB40 vector network analyzer.

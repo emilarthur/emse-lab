@@ -1,3 +1,3 @@
 # emse_lab/instruments/rohde_schwarz_znb40/scpi/__init__.py
 
-pass
+from rohde_schwarz_znb40.scpi.calculate import *
